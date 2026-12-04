@@ -564,7 +564,6 @@ fun WelcomeHeroBanner(
 
                 Spacer(modifier = Modifier.width(12.dp))
 
-                // Anime-inspired console artwork frame
                 Surface(
                     modifier = Modifier
                         .weight(0.95f)
