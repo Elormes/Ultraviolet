@@ -13,6 +13,10 @@
     <path
         android:fillColor="#38BDF8"
         android:pathData="M34,53h4v4h4v4h-4v4h-4v-4h-4v-4h4z" />
-    <circle android:cx="68" android:cy="54" r="3" android:fillColor="#A855F7" />
-    <circle android:cx="75" android:cy="60" r="3" android:fillColor="#22D3EE" />
+    <path
+        android:fillColor="#A855F7"
+        android:pathData="M68,51a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M75,57a3,3 0 1,0 0,6a3,3 0 1,0 0,-6z" />
 </vector>
