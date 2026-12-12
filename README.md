@@ -1,15 +1,31 @@
-# EliOS GL
+# Personal Assistant
 
-**EliOS GL** (`com.elormes.eliosgl`) is a gaming console launcher for Android built with **Kotlin** and **Jetpack Compose**, designed with a dark navy/black console aesthetic, neon blue/cyan/purple accents, and responsive layouts tailored for screens such as the **OUKITEL C53**.
+Kotlin/Jetpack Compose Android chat app with local conversation storage and
+on-device GGUF inference through the llama.cpp Android binding.
 
-## Features Included
-- **Console Home Screen:** EliOS GL controller emblem & branding, customizable user avatar badge, anime-inspired hero banner with a **Get Started** action, live **System Info** card (available storage, RAM usage, and performance status), **My Games** horizontal card row with **See All**, and **Quick Launch** tiles (**Game Library**, **TapTap**, **Termux**, **Settings**, and **Switch to Phone**).
-- **Avatar Customization:** Built-in gaming, anime-inspired, futuristic, and abstract presets plus gallery image import (`GetContent` / `PickVisualMedia`) persisted across restarts.
-- **Game Library:** Automatic installed game detection via `PackageManager` (`QUERY_ALL_PACKAGES` + game category / heuristics) separate from general phone apps, with instant search and category filtering.
-- **TapTap & Termux Integration:** Direct launch support for **TapTap** (`com.taptap` / `com.taptap.global`) and **Termux** (`com.termux`), plus an optional **TapTap Game Discovery** view (opens TapTap if installed or lets you launch/open TapTap discovery links in-app/browser without faking isolated sandboxed game containers).
-- **Switch to Phone:** Opens the Android home launcher chooser / returns cleanly to the stock Android launcher without modifying system partitions or disabling system apps.
-- **Settings & Persistent Preferences:** Avatar picker/gallery upload, wallpaper style presets, neon accent theme mode, game library scan preferences, console info, and launcher behavior persisted via `SharedPreferences` / internal storage.
+## Local model
 
-## Building in AICrea
-1. Commit/push changes are on the repository default branch.
-2. Open **Versions** in **AICrea** to start a Gradle APK build.
+The APK does not contain model weights. On the phone, download a compatible
+Qwen instruct GGUF separately, then use **Load GGUF** in the app to copy it to
+private app storage. For an 8 GB device, start with Q4_K_M quantization and a
+4,096-token context. The app keeps the latest conversation turns as context
+after a model reload.
+
+Model formats and architectures supported by llama.cpp can change. If the
+selected GGUF architecture is unsupported, the app reports the load error;
+use a Qwen GGUF supported by the pinned llama.cpp revision.
+
+## Build
+
+The `Android debug build` GitHub Actions workflow installs the Android SDK,
+NDK, and CMake on the runner, builds an arm64 debug APK, and uploads it as the
+`personal-assistant-debug-apk` artifact. The llama.cpp dependency is a pinned
+Git submodule, so clone with submodules enabled.
+
+The build requires Android API 36, NDK 29.0.13113456, and CMake 3.31.6. Local
+inference currently targets arm64 Android devices with API 33 or newer.
+
+The workflow currently publishes a debug APK. Install it for testing only:
+GitHub-hosted debug signing keys are not stable across runs, so later APKs
+cannot update an earlier install while preserving its app data. A protected,
+stable signing key must be configured before distributing update APKs.
